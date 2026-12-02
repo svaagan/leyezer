@@ -1,17 +1,35 @@
-:root { --bg: #000; --flate: #141416; --tekst: #fff; --dempet: rgba(255,255,255,.62); --laser: #FF1F4B; }
+/* Eventyrboka, som appen (T9b): varm, mørk hulevegg, elfenben tekst, gull til lenker og Lilita One i titlene. */
+@font-face { font-family: "Lilita One"; src: url("fonter/LilitaOne-Regular.ttf") format("truetype"); font-display: swap; }
+:root {
+  --bg: #1A120D; --flate: #2A1D14; --kant: #120D1A; --tre: #7A4A26;
+  --tekst: #FFF5DE; --brod: rgba(255,245,222,.9); --dempet: rgba(255,245,222,.68);
+  --gull: #FFC83D; --laser: #FF1F4B;
+  --pergament: #F2D8B2; --blekk: #3B2614; --blekk-lenke: #7A2E12;
+}
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--tekst);
-  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; }
-main { max-width: 680px; margin: 0 auto; padding: 40px 20px 64px; }
-.merke { display: inline-flex; align-items: center; gap: 10px; color: var(--tekst); text-decoration: none;
-  font: 800 22px/1 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; letter-spacing: .04em; }
-.merke b { color: var(--laser); font-weight: 900; }
-h1 { font: 800 34px/1.15 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; margin: 28px 0 6px; }
-h2 { font-size: 21px; margin: 32px 0 8px; }
-p, li { color: rgba(255,255,255,.88); }
+body { margin: 0; color: var(--tekst); min-height: 100vh;
+  background: radial-gradient(ellipse 120% 50% at 50% 0%, rgba(255,200,61,.10), transparent 70%), var(--bg);
+  font: 17px/1.55 ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+main { max-width: 680px; margin: 0 auto; padding: 32px 16px 64px; }
+.merke { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; }
+.merke .ikon { width: 56px; height: 56px; border-radius: 13px; box-shadow: 0 0 0 2px var(--kant), 0 4px 0 rgba(0,0,0,.4); }
+.merke .logo { height: 52px; width: auto; }
+h1, h2 { font-family: "Lilita One", ui-rounded, system-ui, sans-serif; font-weight: 400; letter-spacing: .01em;
+  text-shadow: 2px 2px 0 var(--kant), -2px 2px 0 var(--kant), 2px -2px 0 var(--kant), -2px -2px 0 var(--kant); }
+h1 { font-size: 38px; line-height: 1.12; margin: 28px 0 8px; }
+h2 { font-size: 24px; margin: 34px 0 8px; }
+p, li { color: var(--brod); }
 .dempet { color: var(--dempet); font-size: 15px; }
-a { color: var(--laser); }
+a { color: var(--gull); }
 ul { padding-left: 22px; }
-.kort { background: var(--flate); border-radius: 16px; padding: 18px 20px; margin: 24px 0; }
+.kort { background: var(--pergament); color: var(--blekk); border-radius: 16px; padding: 18px 20px; margin: 24px 0;
+  box-shadow: 0 0 0 3px var(--kant), inset 0 0 0 6px rgba(122,74,38,.25); }
+.kort p, .kort li { color: var(--blekk); }
+.kort a { color: var(--blekk-lenke); }
+.skjermer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0 8px; padding: 0; list-style: none; }
+.skjermer li { margin: 0; }
+.skjermer img { display: block; width: 100%; height: auto; border-radius: 18px;
+  box-shadow: 0 0 0 4px var(--tre), 0 0 0 7px var(--kant), 0 10px 24px rgba(0,0,0,.45); }
+@media (max-width: 420px) { .skjermer { gap: 10px; } .skjermer img { border-radius: 12px; } }
 footer { margin-top: 48px; display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px; }
